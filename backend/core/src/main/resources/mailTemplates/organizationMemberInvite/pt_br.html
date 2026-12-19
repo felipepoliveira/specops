@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Convite para Organização</title>
+    <style type="text/css">
+        /* Reset styles */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: #f4f6f9; }
+
+        /* Responsive styles */
+        @media screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            .content-padding {
+                padding: 24px 20px !important;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+<!-- Container Principal -->
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="table-layout: fixed; background-color: #f4f6f9;">
+    <tr>
+        <td align="center" style="padding: 40px 0;">
+
+            <!-- Cartão de E-mail (Max 600px) -->
+            <table border="0" cellpadding="0" cellspacing="0" width="600" class="email-container" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e1e6eb;">
+
+                <!-- Cabeçalho -->
+                <tr>
+                    <td align="center" bgcolor="#2563eb" style="padding: 30px 40px; background-color: #2563eb;">
+                        <h1 style="color: #ffffff; font-size: 24px; font-weight: 700; margin: 0; letter-spacing: 0.5px; font-family: Arial, sans-serif;">
+                            Convite para Organização
+                        </h1>
+                    </td>
+                </tr>
+
+                <!-- Corpo da Mensagem -->
+                <tr>
+                    <td class="content-padding" style="padding: 40px 40px 30px 40px; text-align: left; color: #334155;">
+                        <p style="margin: 0 0 16px 0; font-size: 16px; line-height: 24px; font-family: Arial, sans-serif;">
+                            Olá!
+                        </p>
+                        <p style="margin: 0 0 24px 0; font-size: 16px; line-height: 24px; font-family: Arial, sans-serif; color: #475569;">
+                            <strong>{{sentByName}}</strong> convidou você para participar da organização
+                            <strong>{{organizationName}}</strong> no SpecOps.
+                        </p>
+
+                        <!-- Botão de ingresso -->
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 28px 0;">
+                            <tr>
+                                <td align="center">
+                                    <a href="{{inviteUrl}}" style="display: inline-block; background-color: #2563eb; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-decoration: none; padding: 14px 32px; border-radius: 6px;">
+                                        Ingressar na organização
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin: 24px 0 0 0; font-size: 14px; line-height: 20px; color: #64748b; font-family: Arial, sans-serif;">
+                            ⏱️ Este convite é válido por <strong>7 dias</strong>. Para aceitá-lo, você precisará acessar
+                            uma conta SpecOps com este endereço de e-mail.
+                        </p>
+                        <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 20px; color: #64748b; font-family: Arial, sans-serif;">
+                            Se você não esperava este convite, por favor ignore este e-mail. Nenhuma ação é necessária.
+                        </p>
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Dependências
+node_modules/
+
+# Artefatos gerados pelos scripts de build (openapi.yaml, openapi.json, index.html)
+dist/
+
+# Saída padrão do compilador TypeSpec, caso seja executado sem o tspconfig.yaml
+tsp-output/
+
+# Logs
+npm-debug.log*

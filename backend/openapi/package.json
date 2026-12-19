@@ -1,0 +1,26 @@
+{
+  "name": "specops-openapi",
+  "version": "0.1.0",
+  "description": "Documentação OpenAPI da API do SpecOps, escrita em TypeSpec",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
+    "format": "tsp format \"src/**/*.tsp\"",
+    "build": "npm run clean && npm run build:spec && npm run lint && npm run build:docs",
+    "build:spec": "tsp compile src/main.tsp --warn-as-error",
+    "build:docs": "redocly build-docs dist/openapi.yaml --output dist/index.html",
+    "lint": "redocly lint dist/openapi.yaml",
+    "watch": "tsp compile src/main.tsp --watch"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.97.0",
+    "@typespec/compiler": "^1.19.0",
+    "@typespec/http": "^1.19.0",
+    "@typespec/openapi": "^1.19.0",
+    "@typespec/openapi3": "^1.19.0"
+  }
+}

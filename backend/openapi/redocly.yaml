@@ -1,0 +1,8 @@
+telemetry: off
+extends:
+  - recommended
+rules:
+  # Projeto privado, sem licença pública definida
+  info-license: off
+  # O único servidor conhecido hoje é o de desenvolvimento local
+  no-server-example.com: off
