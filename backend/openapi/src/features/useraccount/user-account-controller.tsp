@@ -15,7 +15,7 @@ interface UserAccountController {
   /**
    * Permite que um usuário anônimo crie uma conta de Usuário Padrão na plataforma.
    *
-   * Token ou código de verificação inválido retorna `FORBIDDEN`. E-mail já utilizado retorna `CONFLICT`.
+   * Token de verificação inválido ou expirado retorna `INVALID_CREDENTIALS`. E-mail já utilizado retorna `CONFLICT`.
    */
   @summary("Criar Usuário Padrão")
   @extension("x-specops-rfid", "0A59BC1A")
@@ -27,7 +27,8 @@ interface UserAccountController {
   ):
     | UserAccountViewModel
     | BadRequestError
-    | ForbiddenError<"FORBIDDEN" | "CONFLICT">
+    | UnauthorizedError
+    | ConflictError
     | ValidationError
     | InternalServerError;
 
@@ -45,7 +46,7 @@ interface UserAccountController {
   sendEmailConfirmationMail(@body dto: SendEmailConfirmationMailDTO):
     | EmptyResponse
     | BadRequestError
-    | ForbiddenError<"CONFLICT">
+    | ConflictError
     | ValidationError
     | InternalServerError;
 
@@ -79,7 +80,7 @@ interface UserAccountController {
     | UserAccountViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | ValidationError
     | InternalServerError;

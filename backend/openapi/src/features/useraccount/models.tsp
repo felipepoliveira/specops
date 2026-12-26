@@ -14,13 +14,12 @@ model CreateUserAccountWithConfirmationTokenDTO {
 
   preferredLanguage: SupportedLanguage;
 
-  /** Token recebido no e-mail de confirmação. Define o e-mail da conta. */
+  /**
+   * Token recebido no e-mail de confirmação, válido por 15 minutos. Único critério de posse do e-mail; define o e-mail
+   * da conta.
+   */
   @minLength(1)
   token: string;
-
-  /** Código de verificação recebido no e-mail de confirmação. */
-  @minLength(1)
-  verificationCode: string;
 }
 
 /** Dados para envio do e-mail de confirmação de e-mail. */

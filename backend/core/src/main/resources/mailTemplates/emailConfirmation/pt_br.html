@@ -27,11 +27,6 @@
             .content-padding {
                 padding: 24px 20px !important;
             }
-            .code-box {
-                font-size: 28px !important;
-                letter-spacing: 6px !important;
-                padding: 16px 10px !important;
-            }
         }
     </style>
 </head>
@@ -61,23 +56,22 @@
                             Olá!
                         </p>
                         <p style="margin: 0 0 24px 0; font-size: 16px; line-height: 24px; font-family: Arial, sans-serif; color: #475569;">
-                            Obrigado por se cadastrar. Para concluir a verificação do seu endereço de e-mail e acessar sua conta, utilize o código de validação de 8 dígitos abaixo:
-                            <a href="{{emailVerificationUrl}}">neste link de verificação</a>
+                            Obrigado por se cadastrar. Para concluir a verificação do seu endereço de e-mail e criar sua conta, acesse o link de verificação abaixo:
                         </p>
 
-                        <!-- Bloco do Código em Destaque -->
+                        <!-- Botão do Link de Verificação -->
                         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 28px 0;">
                             <tr>
                                 <td align="center">
-                                    <div class="code-box" style="background-color: #eff6ff; border: 2px dashed #3b82f6; border-radius: 8px; padding: 20px 15px; font-family: 'Courier New', Courier, monospace, Arial; font-size: 32px; font-weight: bold; color: #1d4ed8; letter-spacing: 8px; display: inline-block; width: 80%; box-sizing: border-box; text-align: center;">
-                                        {{code}}
-                                    </div>
+                                    <a href="{{emailVerificationUrl}}" style="background-color: #1d4ed8; border-radius: 8px; color: #ffffff; display: inline-block; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; padding: 14px 28px; text-decoration: none;">
+                                        Verificar e-mail
+                                    </a>
                                 </td>
                             </tr>
                         </table>
 
                         <p style="margin: 24px 0 0 0; font-size: 14px; line-height: 20px; color: #64748b; font-family: Arial, sans-serif;">
-                            ⏱️ Este código é válido por <strong>15 minutos</strong>.
+                            ⏱️ Este link é válido por <strong>15 minutos</strong>.
                         </p>
                         <p style="margin: 12px 0 0 0; font-size: 14px; line-height: 20px; color: #64748b; font-family: Arial, sans-serif;">
                             Se você não solicitou a criação desta conta, por favor ignore este e-mail. Nenhuma ação é necessária.

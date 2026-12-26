@@ -26,7 +26,7 @@ interface OrganizationMemberController {
     | OrganizationMemberViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 
@@ -47,7 +47,8 @@ interface OrganizationMemberController {
     | OrganizationMemberViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN" | "CONFLICT">
+    | ForbiddenError
+    | ConflictError
     | NotFoundError
     | ValidationError
     | InternalServerError;

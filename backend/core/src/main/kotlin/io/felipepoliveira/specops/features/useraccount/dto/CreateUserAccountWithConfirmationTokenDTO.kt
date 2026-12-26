@@ -30,10 +30,4 @@ data class CreateUserAccountWithConfirmationTokenDTO(
      */
     @field:NotBlank
     val token: String,
-
-    /**
-     * The verification code used to validate the token
-     */
-    @field:NotBlank
-    val verificationCode: String,
 )

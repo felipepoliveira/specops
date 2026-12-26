@@ -1580,8 +1580,6 @@ eletrônico para que consiga criar uma conta de usuário:
 <li><p>Nome</p></li>
 <li><p>Senha</p></li>
 <li><p>Linguagem preferencial</p></li>
-<li><p>Código de Verificação (Obtido do e-mail de confirmação
-#F8358859)</p></li>
 <li><p>Token de Verificação (obtido do e-mail de confirmação
 #F8358859)</p></li>
 </ol></li>
@@ -1615,10 +1613,6 @@ criada</p></li>
 <li><p>Deve ser um valor de <strong>Linguagens
 Suportadas</strong></p></li>
 </ul></li>
-<li><p>Código de Verificação</p>
-<ul>
-<li><p>Obrigatório</p></li>
-</ul></li>
 <li><p>Token de Verificação</p>
 <ul>
 <li><p>Obrigatório</p></li>
@@ -1637,12 +1631,11 @@ usuário</p></li>
 <li><p><strong>Data mínima de sessões</strong>: Hora atual do
 servidor</p></li>
 </ul></li>
-<li><p>O <strong>Código de Verificação</strong> deve ser usado para
-checar a assinatura do <strong>Token em Validação</strong> em conjunto
-de uma chave privada secreta</p></li>
-<li><p>Se a combinação de <strong>Token de Verificação</strong> +
-<strong>Código de Verificação</strong> for bem-sucedida o usuário poderá
-proceder à criação de sua conta</p></li>
+<li><p>O <strong>Token de Verificação</strong> deve ter sua assinatura
+validada com a chave privada secreta do sistema e não pode estar
+expirado</p></li>
+<li><p>Se o <strong>Token de Verificação</strong> for válido o usuário
+poderá proceder à criação de sua conta</p></li>
 <li><p>O e-mail associado ao <strong>Token de Verificação</strong> deve
 ser utilizado como e-mail da conta criada</p></li>
 <li><p>O e-mail associado ao <strong>Token de Verificação</strong> deve
@@ -1672,11 +1665,8 @@ algoritmo seguro</p></li>
 <li><p>Um <em>feedback</em> deve ser apresentado para o usuário</p></li>
 </ul></li>
 <li><p>Um erro de credenciais inválidas deve ser apresentado caso o
-usuário insira errado um dos campos:</p>
-<ul>
-<li><p>Código de Verificação</p></li>
-<li><p>Token de Verificação</p></li>
-</ul></li>
+<strong>Token de Verificação</strong> seja inválido ou esteja
+expirado</p></li>
 </ul></th>
 </tr>
 </thead>
@@ -1843,11 +1833,10 @@ com instruções para a confirmação de e-mail</p></li>
 <td><ul>
 <li><p>Caso o e-mail informado já pertença à outra conta um aviso deve
 ser disparado para o ator</p></li>
-<li><p>Deve ser gerado um código de 8 dígitos aleatório que dure 15
-minutos que ao ser informado pelo ator permite criar uma conta na
-plataforma</p></li>
-<li><p>Deve ser gerado um token de verificação anexado ao e-mail que
-autentique o usuário dono do e-mail</p></li>
+<li><p>Deve ser gerado um token de verificação anexado ao e-mail, que
+é o único critério de comprovação de posse do e-mail. O token deve ser
+assinado com a chave privada secreta do sistema e ter validade de 15
+minutos</p></li>
 </ul></td>
 </tr>
 <tr>

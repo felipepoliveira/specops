@@ -26,10 +26,13 @@ class UserAccountMail(
     private val mailDelivery: MailDelivery
 ) {
 
+    /**
+     * Send the email confirmation mail (#F8358859) to the given e-mail. The attached token is the only proof of
+     * ownership of the e-mail, as expected by `UserAccountService.createUserAccountWithConfirmationToken`
+     */
     fun sendEmailConfirmationByTokenMail(
         userEmail: String,
-        lang: SupportedLanguage,
-        verificationCode: String
+        lang: SupportedLanguage
     ) {
 
         // get the mail content
@@ -43,14 +46,12 @@ class UserAccountMail(
         // generate the verification link
         val verificationToken = emailConfirmationTokenProvider.generate(
             userEmail,
-            verificationCode,
             Instant.now().plus(15, ChronoUnit.MINUTES)
         ).token
         val verificationUrl = contextualBeans.getWebAppUrl() + "/create-account?token=$verificationToken"
 
         // process the content of the email
         val mailContentWildcardStr = WildcardString(mailTemplateContent)
-        mailContentWildcardStr.values["code"] = verificationCode
         mailContentWildcardStr.values["emailVerificationUrl"] = verificationUrl
 
         // send the mail

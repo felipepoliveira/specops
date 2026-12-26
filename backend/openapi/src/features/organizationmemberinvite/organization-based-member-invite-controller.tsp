@@ -31,7 +31,8 @@ interface OrganizationBasedMemberInviteController {
     | OrganizationMemberInviteViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN" | "CONFLICT">
+    | ForbiddenError
+    | ConflictError
     | NotFoundError
     | ValidationError
     | InternalServerError;
@@ -48,7 +49,7 @@ interface OrganizationBasedMemberInviteController {
     | OrganizationMemberInviteViewModel[]
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 
@@ -65,7 +66,7 @@ interface OrganizationBasedMemberInviteController {
     | PaginationCount
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 }

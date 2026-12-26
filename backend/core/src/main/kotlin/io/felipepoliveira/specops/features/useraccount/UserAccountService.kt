@@ -15,7 +15,6 @@ import io.felipepoliveira.specops.features.useraccount.security.EmailConfirmatio
 import io.felipepoliveira.specops.features.useraccount.security.IssuedEmailConfirmationTokenPayload
 import io.felipepoliveira.specops.features.useraccount.security.IssuedPasswordResetTokenPayload
 import io.felipepoliveira.specops.features.useraccount.security.PasswordResetTokenProvider
-import io.felipepoliveira.specops.utils.RandomString
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Service
@@ -55,7 +54,7 @@ class UserAccountService @Autowired constructor(
      *  @throws BusinessRuleException for:
      *  - **CONFLICT**: If the e-mail contained in token used to create the new account was already taken
      *  - **DATA_VALIDATION_RULES**: For data validation errors on dto / If the password on dto is considered unsafe
-     *  - **FORBIDDEN**: If the provided token or verification code does not match
+     *  - **INVALID_CREDENTIALS**: If the provided token is invalid (signature, issuer, subject or email claim do not match) or expired
      */
     @Transactional
     fun createUserAccountWithConfirmationToken(dto: CreateUserAccountWithConfirmationTokenDTO): UserAccountModel {
@@ -74,11 +73,11 @@ class UserAccountService @Autowired constructor(
         // validate and decode the token
         val decodedToken: IssuedEmailConfirmationTokenPayload
         try {
-            decodedToken = emailConfirmationTokenProvider.validate(dto.token, dto.verificationCode)
+            decodedToken = emailConfirmationTokenProvider.validate(dto.token)
         } catch (e: JWTVerificationException) {
             throw BusinessRuleException(
-                error = BusinessRuleError.FORBIDDEN,
-                message = "Invalid token or verification code provided"
+                error = BusinessRuleError.INVALID_CREDENTIALS,
+                message = "Invalid or expired token provided"
             )
         }
 
@@ -169,12 +168,7 @@ class UserAccountService @Autowired constructor(
         userAccountMail.sendEmailConfirmationByTokenMail(
             userEmail = dto.email,
             lang = dto.language,
-            verificationCode = RandomString.generate(
-                8,
-                RandomString.DIGITS + RandomString.UPPER_CASE_LATIN_LETTERS
-            ),
-
-            )
+        )
     }
 
     /**

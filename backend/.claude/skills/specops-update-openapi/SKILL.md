@@ -88,7 +88,8 @@ Erros (use os models de `common/errors.tsp`):
 |---|---|
 | Corpo, parâmetro de rota tipado ou `@RequestParam` obrigatório | `BadRequestError` |
 | Rota autenticada, ou `INVALID_CREDENTIALS` | `UnauthorizedError` |
-| `FORBIDDEN` e/ou `CONFLICT` (ambos são HTTP 403) | `ForbiddenError<"FORBIDDEN" \| "CONFLICT">`, só com os códigos possíveis |
+| `FORBIDDEN` (HTTP 403) | `ForbiddenError` |
+| `CONFLICT` (HTTP 409) | `ConflictError` |
 | `NOT_FOUND` | `NotFoundError` |
 | `DATA_VALIDATION_RULES` | `ValidationError` |
 | Sempre | `InternalServerError` |

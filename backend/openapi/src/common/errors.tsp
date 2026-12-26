@@ -30,14 +30,18 @@ model UnauthorizedError {
   ...OptionalProperties<ErrorHeaders<"INVALID_CREDENTIALS">>;
 }
 
-/**
- * A operação foi bloqueada por uma regra de negócio. O header `X-Error-Code` diferencia os motivos.
- * @template Code Códigos possíveis: `"FORBIDDEN"`, `"CONFLICT"` ou a união dos dois
- */
+/** A operação foi bloqueada por uma regra de negócio. */
 @error
-model ForbiddenError<Code extends "FORBIDDEN" | "CONFLICT"> {
+model ForbiddenError {
   @statusCode _: 403;
-  ...ErrorHeaders<Code>;
+  ...ErrorHeaders<"FORBIDDEN">;
+}
+
+/** A operação conflita com o estado atual de um recurso (ex.: valor que deveria ser único já utilizado). */
+@error
+model ConflictError {
+  @statusCode _: 409;
+  ...ErrorHeaders<"CONFLICT">;
 }
 
 /** Um recurso necessário para a operação não foi encontrado. */

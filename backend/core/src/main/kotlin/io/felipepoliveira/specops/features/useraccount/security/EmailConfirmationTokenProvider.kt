@@ -45,10 +45,11 @@ final class EmailConfirmationTokenProvider(
     }
 
     /**
-     * Generate a new email confirmation token
+     * Generate a new email confirmation token (#F8358859). The token is signed only with the system token signature
+     * private key and is the sole proof of ownership of the given e-mail
      */
     fun generate(
-        email: String, verificationCode: String, expiresAt: Instant
+        email: String, expiresAt: Instant
     ): IssuedEmailConfirmationTokenPayload {
         val issuedAt = Instant.now()
 
@@ -57,14 +58,14 @@ final class EmailConfirmationTokenProvider(
             throw IllegalArgumentException("expiresAt should be in the after $issuedAt")
         }
 
-        // the token will be signing appending 'verificationCode' with the token signature private key
+        // the token is signed with the system token signature private key
         val token = JWT.create()
             .withClaim(CLAIM_EMAIL, email)
             .withIssuedAt(issuedAt)
             .withExpiresAt(expiresAt)
             .withIssuer(Statics.TOKEN_ISSUER)
             .withSubject(SUBJECT)
-            .sign(Algorithm.HMAC512(contextualBeans.getTokenSignaturePrivateKey() + verificationCode))
+            .sign(Algorithm.HMAC512(contextualBeans.getTokenSignaturePrivateKey()))
 
         return IssuedEmailConfirmationTokenPayload(
             token = token,
@@ -77,16 +78,20 @@ final class EmailConfirmationTokenProvider(
     }
 
     /**
-     * Validate the using the system token signature private key and appending the given `verificationCode`
+     * Validate the token signature (system token signature private key), expiration, issuer and subject (#0A59BC1A)
+     *
+     * @throws com.auth0.jwt.exceptions.JWTVerificationException if the token is malformed, expired or invalid
      */
-    fun validate(token: String, verificationCode: String): IssuedEmailConfirmationTokenPayload {
+    fun validate(token: String): IssuedEmailConfirmationTokenPayload {
         // decode the given token
         val decodedJwt = JWT.decode(token)
 
-        // validate the token signature
-        JWT.require(Algorithm.HMAC512(
-            contextualBeans.getTokenSignaturePrivateKey() + verificationCode)
-        )
+        // validate the token signature, issuer and subject. Other tokens signed with the same key (e.g. the
+        // password reset or authentication tokens) must not be accepted as email confirmation tokens
+        JWT.require(Algorithm.HMAC512(contextualBeans.getTokenSignaturePrivateKey()))
+            .withIssuer(Statics.TOKEN_ISSUER)
+            .withSubject(SUBJECT)
+            .withClaimPresence(CLAIM_EMAIL)
             .build().verify(token)
 
         return IssuedEmailConfirmationTokenPayload(

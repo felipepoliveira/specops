@@ -24,7 +24,7 @@ interface OrganizationBasedMembersController {
     | OrganizationMemberViewModel[]
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 
@@ -41,7 +41,7 @@ interface OrganizationBasedMembersController {
     | PaginationCount
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 }

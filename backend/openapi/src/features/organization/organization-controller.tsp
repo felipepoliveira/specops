@@ -19,7 +19,8 @@ interface OrganizationController {
     | OrganizationViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN" | "CONFLICT">
+    | ForbiddenError
+    | ConflictError
     | NotFoundError
     | ValidationError
     | InternalServerError;

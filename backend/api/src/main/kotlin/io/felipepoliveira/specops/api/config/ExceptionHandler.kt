@@ -80,7 +80,7 @@ class ExceptionHandler {
 
 fun businessRuleErrorToHttpCode(error: BusinessRuleError): HttpStatus {
     return when(error) {
-        BusinessRuleError.CONFLICT -> HttpStatus.FORBIDDEN
+        BusinessRuleError.CONFLICT -> HttpStatus.CONFLICT
         BusinessRuleError.DATA_FORMAT_ERROR -> HttpStatus.BAD_REQUEST
         BusinessRuleError.DATA_VALIDATION_RULES -> HttpStatus.UNPROCESSABLE_CONTENT
         BusinessRuleError.FORBIDDEN -> HttpStatus.FORBIDDEN

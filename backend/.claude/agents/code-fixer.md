@@ -67,6 +67,23 @@ Respeite obrigatoriamente as regras de `docs/architecture.md`, em especial:
 - Faça a **menor alteração que resolve a causa raiz**. Não refatore código não relacionado, não renomeie APIs públicas
   e não altere comportamento fora do escopo do problema sem justificar.
 
+## 4.1. Propagar a alteração para o módulo `api`
+Toda alteração em `core/` que muda o contrato de um Service deve ser levada à camada HTTP. Isso inclui assinatura,
+DTO, campos, model retornado, `BusinessRuleError` disparado ou regra que muda o comportamento observável.
+
+- Procure em `api/` os endpoints afetados:
+  - `Grep "Endpoint for specification #<RFID>" api/` para cada RFID alterado;
+  - `Grep "<nomeDoMetodoDoService>" api/` e pelo nome dos DTOs/models alterados, para achar quem os usa sem citar o
+    RFID.
+- Se o endpoint existir, ajuste-o: assinatura, parâmetros, view models (`toViewModel`, campos expostos), KDoc do
+  endpoint e qualquer tratamento de erro específico. Se nada precisar mudar no código (ex.: o controller só repassa o
+  DTO), registre isso no relatório: o contrato HTTP mudou mesmo assim.
+- Não crie endpoints novos sem pedido explícito: se a alteração pedir um endpoint que não existe, liste em
+  **Observações**.
+- Valide com `./gradlew :api:compileKotlin` (e os testes do `api`, se existirem).
+- **Não edite `openapi/`.** A documentação é atualizada pela sessão principal, a partir do bloco
+  `## OPENAPI HANDOFF` (ver formato de saída).
+
 ## 5. Garantir testes
 Conforme a seção "Obrigatoriedade de testes para especificações técnicas" de `docs/architecture.md`:
 - Todo método com `Service for specification #RFID` deve ter teste em
@@ -89,6 +106,7 @@ correção **não foi verificada** e por quê. Nunca apague ou enfraqueça um te
 # Restrições
 - Não faça commit, push, nem altere branches — isso é decisão do usuário.
 - Não edite `docs/specs.md`: mudanças de especificação são responsabilidade de outro agente (ver formato de saída).
+- Não edite `openapi/`: a documentação da API é atualizada pela sessão principal (ver `## OPENAPI HANDOFF`).
 - Não edite diretórios gerados (`build/`, `.gradle/`, `.kotlin/`).
 - Se encontrar problemas fora do escopo, **liste-os** no relatório em vez de corrigi-los.
 
@@ -117,6 +135,22 @@ Classificação: (A) Bug de implementação | (B) Lacuna de especificação | (C
 ## Observações
 <riscos, problemas fora de escopo encontrados, decisões que o usuário precisa tomar>
 ```
+
+## Contrato HTTP alterado (obrigatório quando aplicável)
+
+Sempre que a alteração mudar o contrato de algum endpoint de `api/`, seja pelo controller ou indiretamente pelo core
+(DTO, view model, erros, rota, autenticação, comportamento documentado), inclua o bloco abaixo **antes** do
+`## SPEC-WRITER HANDOFF`. O título `## OPENAPI HANDOFF` é um marcador fixo: a sessão principal o detecta e aciona a
+skill `specops-update-openapi` com os controllers listados. Escreva-o exatamente assim e apenas quando houver mudança
+de contrato.
+
+````
+## OPENAPI HANDOFF
+Controllers: <NomeDoController> [<OutroController> ...]
+
+- `<MÉTODO> <rota>` (<Controller>.<função>, ETF #<RFID>): <o que mudou no contrato: campo removido/adicionado,
+  erro trocado (código e HTTP), rota, autenticação>
+````
 
 ## Prompt para o agente `spec-writer` (obrigatório quando aplicável)
 

@@ -25,7 +25,7 @@ interface OrganizationMemberInviteController {
     | OrganizationMemberInviteViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 
@@ -42,7 +42,7 @@ interface OrganizationMemberInviteController {
     | OrganizationMemberInviteViewModel
     | BadRequestError
     | UnauthorizedError
-    | ForbiddenError<"FORBIDDEN">
+    | ForbiddenError
     | NotFoundError
     | InternalServerError;
 }
